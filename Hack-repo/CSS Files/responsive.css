@@ -1,0 +1,141 @@
+/* Mobile Styles */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  header {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+
+  .logo {
+    order: 1;
+    flex: 1 100%;
+  }
+
+  .hamburger {
+    display: block;
+    order: 2;
+  }
+
+  .theme-toggle {
+    order: 3;
+  }
+
+  .search-bar {
+    display: none !important;
+  }
+
+  .auth-buttons {
+    order: 5;
+    flex: 1 100%;
+    margin-top: 10px;
+  }
+
+  .auth-buttons .btn-login,
+  .auth-buttons .btn-signup {
+    margin-left: 1rem;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  #nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--primary-color);
+    width: 100%;
+    z-index: 999;
+  }
+
+  #nav-menu.active {
+    display: flex;
+  }
+
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  nav ul li {
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+  }
+
+  nav ul li a {
+    display: block;
+  }
+
+  .hero {
+    height: calc(100vh - 120px);
+    padding: 2rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero h3 {
+    font-size: 1.2rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .challenges-list {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .modal-content input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet Styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .challenges-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 1025px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .challenges-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

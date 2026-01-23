@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hack Hub - Tutorials</title>
+  <link rel="stylesheet" href="../CSS Files/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="../Additional Resources/images/EduTech logo.png" alt="Hack Hub Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tutorials.html">Tutorials</a></li>
+        <li><a href="challenges.html">Challenges</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Search">
+    </div>
+    <div class="auth-buttons">
+      <a href="#" class="btn-login" onclick="openModal('loginModal')">Login</a>
+      <a href="#" class="btn-signup" onclick="openModal('signupModal')">Sign Up</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>Tutorials</h1><br>
+      <h3>Learn Step by Step</h3><br>
+      <p>Master programming languages and concepts with interactive tutorials.</p>
+    </div>
+  </section>
+
+  <section class="tutorials">
+    <div class="tutorial-section">
+      <h2>HTML Basics</h2>
+      <p>Learn the fundamentals of HTML.</p>
+      <textarea id="html-code" rows="6"><h1>Hello World</h1></textarea>
+      <button onclick="runCode('html')">Run HTML</button>
+      <div id="html-output"></div>
+    </div>
+
+    <div class="tutorial-section">
+      <h2>CSS Basics</h2>
+      <p>Style your web pages with CSS.</p>
+      <textarea id="css-code" rows="6">h1 { color: blue; }</textarea>
+      <button onclick="runCode('css')">Run CSS</button>
+      <div id="css-output"></div>
+    </div>
+
+    <div class="tutorial-section">
+      <h2>JavaScript Basics</h2>
+      <p>Add interactivity to your websites.</p>
+      <textarea id="js-code" rows="6">console.log('Hello, World!');</textarea>
+      <button onclick="runCode('js')">Run JavaScript</button>
+      <div id="js-output"></div>
+    </div>
+
+    <div class="tutorial-section">
+      <h2>Python Basics</h2>
+      <p>Learn Python programming.</p>
+      <textarea id="python-code" rows="6">print("Hello, World!")</textarea>
+      <button onclick="runCode('python')">Run Python</button>
+      <div id="python-output"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Hack Hub | Built by Abhishek</p>
+  </footer>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Login</h2>
+      <form id="login-form">
+        <input type="text" id="login-username" placeholder="Username"><br>
+        <input type="password" id="login-password" placeholder="Password"><br>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+      <div class="register-link">
+        Don't have an account? <a href="#" id="register-link" onclick="closeModal('loginModal'); openModal('signupModal')">Register here</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('signupModal')">&times;</span>
+      <h2>Register</h2>
+      <form id="register-form">
+        <input type="text" id="register-username" placeholder="Username"><br>
+        <input type="email" id="register-email" placeholder="Email"><br>
+        <input type="password" id="register-password" placeholder="Password"><br>
+        <button type="submit" class="btn-primary">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../JavaScript Files/main.js"></script>
+  <script src="../JavaScript Files/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+/* Mobile Styles */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  header {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+
+  .logo {
+    order: 1;
+    flex: 1 100%;
+  }
+
+  .logo img {
+    height: 40px;
+  }
+
+  .hamburger {
+    display: block;
+    order: 2;
+  }
+
+  .theme-toggle {
+    order: 3;
+  }
+
+  .search-bar {
+    display: none !important;
+  }
+
+  .auth-buttons {
+    order: 5;
+    flex: 1 100%;
+    margin-top: 10px;
+    gap: 10px;
+  }
+
+  .auth-buttons .btn-login,
+  .auth-buttons .btn-signup {
+    margin-left: 0;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    flex: 1;
+    text-align: center;
+  }
+
+  #nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--primary-color);
+    width: 100%;
+    z-index: 999;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  #nav-menu.active {
+    display: flex;
+  }
+
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  nav ul li {
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+  }
+
+  nav ul li a {
+    display: block;
+  }
+
+  .hero {
+    height: calc(100vh - 120px);
+    padding: 2rem 1rem;
+    margin-top: 60px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero h3 {
+    font-size: 1.2rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+    margin-top: 0;
+  }
+
+  .challenges-list {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+    margin-top: 0;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+    max-width: none;
+  }
+
+  .modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .modal-content input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .editor-modal {
+    width: 95vw;
+    height: 90vh;
+    padding: 10px;
+  }
+
+  .editor-body {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .leaderboard-table {
+    font-size: 0.85rem;
+  }
+
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 8px 5px;
+  }
+
+  .resources-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .doc-links {
+    grid-template-columns: 1fr;
+  }
+
+  .login-container {
+    width: 90%;
+    max-width: none;
+  }
+
+  footer {
+    font-size: 0.85rem;
+    padding: 15px 0;
+  }
+}
+
+/* Tablet Styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .challenges-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resources-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editor-body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .leaderboard-table {
+    font-size: 0.95rem;
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 1025px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .challenges-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .resources-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .editor-body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .doc-links {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+  .resources-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .leaderboard-table {
+    font-size: 1rem;
+  }
+}

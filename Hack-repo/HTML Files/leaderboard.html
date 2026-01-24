@@ -1,34 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hack Hub</title>
-  <link rel="stylesheet" href="../CSS Files/style.css">
-</head>
-<body>
-  <header>
-    <nav>
-      <h1>Hack Hub</h1>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="tutorials.html">Tutorials</a></li>
-        <li><a href="challenges.html">Challenges</a></li>
-        <li><a href="leaderboard.html">Leaderboard</a></li>
-        <li><a href="resources.html">Resources</a></li>
-        <li><a href="login.html">Login</a></li>
-      </ul>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hack Hub - Leaderboard</title>
+    <link rel="stylesheet" href="../CSS Files/theme.css" />
+    <link rel="stylesheet" href="../CSS Files/style.css" />
+    <link rel="stylesheet" href="../CSS Files/responsive.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../Additional Resources/images/EduTech logo.png"
+          alt="Hack Hub Logo"
+        />
+      </div>
+      <button class="hamburger" id="hamburger">☰</button>
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tutorials.html">Tutorials</a></li>
+          <li><a href="challenges.html">Challenges</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+      <div class="theme-toggle">
+        <button id="themeToggle" class="theme-toggle-btn">🌙</button>
+      </div>
+      <div class="auth-buttons">
+        <a href="#" class="btn-login" onclick="openModal('loginModal')"
+          >Login</a
+        >
+        <a href="#" class="btn-signup" onclick="openModal('signupModal')"
+          >Sign Up</a
+        >
+      </div>
+    </header>
 
-  <section class="hero">
-    <h2>Learn. Code. Compete.</h2>
-    <p>Practice coding challenges and tutorials inspired by CodeChef & W3Schools.</p>
-    <a href="challenges.html" class="btn">Start Coding</a>
-  </section>
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>Leaderboard</h1>
+        <br />
+        <h3>Top Performers</h3>
+        <br />
+        <p>See who's leading the coding challenge rankings.</p>
+      </div>
+    </section>
 
-  <footer>
-    <p>&copy; 2026 Hack Hub | Built by Abhishek</p>
-  </footer>
-</body>
+    <section class="leaderboard-section">
+      <div class="leaderboard-container">
+        <h2>Global Leaderboard</h2>
+        <div class="filter-buttons">
+          <button onclick="filterLeaderboard('all')" class="filter-btn active">
+            All Time
+          </button>
+          <button onclick="filterLeaderboard('week')" class="filter-btn">
+            This Week
+          </button>
+          <button onclick="filterLeaderboard('month')" class="filter-btn">
+            This Month
+          </button>
+        </div>
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Username</th>
+              <th>Points</th>
+              <th>Challenges Solved</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Hack Hub | Built by Abhishek</p>
+    </footer>
+
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('loginModal')">&times;</span>
+        <h2>Login</h2>
+        <form id="login-form">
+          <input type="text" id="login-username" placeholder="Username" /><br />
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Password"
+          /><br />
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+        <div class="register-link">
+          Don't have an account?
+          <a
+            href="#"
+            id="register-link"
+            onclick="
+              closeModal('loginModal');
+              openModal('signupModal');
+            "
+            >Register here</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('signupModal')">&times;</span>
+        <h2>Register</h2>
+        <form id="register-form">
+          <input
+            type="text"
+            id="register-username"
+            placeholder="Username"
+          /><br />
+          <input type="email" id="register-email" placeholder="Email" /><br />
+          <input
+            type="password"
+            id="register-password"
+            placeholder="Password"
+          /><br />
+          <button type="submit" class="btn-primary">Register</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../JavaScript Files/main.js"></script>
+    <script src="../JavaScript Files/leaderboard.js"></script>
+  </body>
 </html>

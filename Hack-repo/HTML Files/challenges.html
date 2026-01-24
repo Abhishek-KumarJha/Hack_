@@ -181,7 +181,69 @@
       </div>
     </div>
 
+    <!-- Code Editor Modal -->
+    <div id="editorModal" class="modal">
+      <div class="modal-content editor-modal">
+        <span class="close" onclick="closeModal('editorModal')">&times;</span>
+        <div class="editor-header">
+          <h2 id="challenge-title">Challenge Title</h2>
+          <span id="challenge-difficulty" class="difficulty-badge">Easy</span>
+        </div>
+        <div class="editor-body">
+          <div class="challenge-info">
+            <h3>Challenge Description</h3>
+            <p id="challenge-desc">Description</p>
+            <div class="sample-io">
+              <div class="sample-input">
+                <h4>Sample Input:</h4>
+                <code id="sample-input">Input</code>
+              </div>
+              <div class="sample-output">
+                <h4>Sample Output:</h4>
+                <code id="sample-output">Output</code>
+              </div>
+            </div>
+            <div class="ai-hints">
+              <button onclick="showAIHint()" class="btn-secondary">
+                Get AI Hint
+              </button>
+              <div
+                id="ai-hint-box"
+                style="
+                  display: none;
+                  margin-top: 10px;
+                  padding: 10px;
+                  background: #f0f0f0;
+                  border-radius: 5px;
+                "
+              >
+                <p id="ai-hint-text"></p>
+              </div>
+            </div>
+          </div>
+          <div class="code-editor">
+            <div class="editor-controls">
+              <select id="language" onchange="updateLanguage()">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+              </select>
+              <button onclick="runCode()" class="btn-primary">Run Code</button>
+              <button onclick="submitCode()" class="btn-success">Submit</button>
+            </div>
+            <textarea
+              id="code"
+              placeholder="Write your code here..."
+            ></textarea>
+            <div id="output" class="output-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script src="../JavaScript Files/main.js"></script>
     <script src="../JavaScript Files/challenges.js"></script>
+    <script src="../JavaScript Files/editor.js"></script>
   </body>
 </html>

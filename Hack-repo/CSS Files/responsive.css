@@ -14,6 +14,10 @@
     flex: 1 100%;
   }
 
+  .logo img {
+    height: 40px;
+  }
+
   .hamburger {
     display: block;
     order: 2;
@@ -31,13 +35,16 @@
     order: 5;
     flex: 1 100%;
     margin-top: 10px;
+    gap: 10px;
   }
 
   .auth-buttons .btn-login,
   .auth-buttons .btn-signup {
-    margin-left: 1rem;
+    margin-left: 0;
     padding: 6px 12px;
     font-size: 0.9rem;
+    flex: 1;
+    text-align: center;
   }
 
   #nav-menu {
@@ -50,6 +57,8 @@
     background-color: var(--primary-color);
     width: 100%;
     z-index: 999;
+    max-height: 400px;
+    overflow-y: auto;
   }
 
   #nav-menu.active {
@@ -74,6 +83,7 @@
   .hero {
     height: calc(100vh - 120px);
     padding: 2rem 1rem;
+    margin-top: 60px;
   }
 
   .hero h1 {
@@ -92,17 +102,20 @@
     grid-template-columns: 1fr;
     padding: 1rem;
     gap: 1rem;
+    margin-top: 0;
   }
 
   .challenges-list {
     grid-template-columns: 1fr;
     padding: 1rem;
     gap: 1rem;
+    margin-top: 0;
   }
 
   .modal-content {
     width: 90%;
     padding: 20px;
+    max-width: none;
   }
 
   .modal-content h2 {
@@ -116,6 +129,45 @@
     padding: 10px;
     font-size: 0.9rem;
   }
+
+  .editor-modal {
+    width: 95vw;
+    height: 90vh;
+    padding: 10px;
+  }
+
+  .editor-body {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .leaderboard-table {
+    font-size: 0.85rem;
+  }
+
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 8px 5px;
+  }
+
+  .resources-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .doc-links {
+    grid-template-columns: 1fr;
+  }
+
+  .login-container {
+    width: 90%;
+    max-width: none;
+  }
+
+  footer {
+    font-size: 0.85rem;
+    padding: 15px 0;
+  }
 }
 
 /* Tablet Styles */
@@ -127,6 +179,18 @@
   .challenges-list {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .resources-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editor-body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .leaderboard-table {
+    font-size: 0.95rem;
+  }
 }
 
 /* Desktop Styles */
@@ -137,5 +201,28 @@
 
   .challenges-list {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .resources-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .editor-body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .doc-links {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+  .resources-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .leaderboard-table {
+    font-size: 1rem;
   }
 }

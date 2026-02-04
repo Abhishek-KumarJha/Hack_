@@ -1,0 +1,135 @@
+[
+  {
+    "id": "arrays_lists",
+    "source": "Data Structures - Arrays and Lists",
+    "chunk_id": 0,
+    "text": "Arrays are collections of elements stored in contiguous memory locations. Lists are dynamic arrays. Time Complexity: Access O(1), Insert O(n), Delete O(n). Use Cases: Sequential data storage, fast random access, caching.",
+    "embedding": [0.1, 0.2, 0.3, 0.4, 0.5]
+  },
+  {
+    "id": "linked_lists",
+    "source": "Data Structures - Linked Lists",
+    "chunk_id": 0,
+    "text": "Linked Lists are linear data structures where elements (nodes) are linked together using pointers. Each node contains data and a reference to the next node. Advantages: Dynamic size, efficient insertion/deletion at front O(1). Disadvantages: No random access O(n), extra memory for pointers.",
+    "embedding": [0.15, 0.25, 0.35, 0.45, 0.55]
+  },
+  {
+    "id": "stacks",
+    "source": "Data Structures - Stacks",
+    "chunk_id": 0,
+    "text": "Stacks are Last-In-First-Out (LIFO) data structures. Elements are added and removed from the same end (top). Operations: Push (add) O(1), Pop (remove) O(1), Peek O(1). Real-world uses: Browser back button, undo functionality, function call stack, expression evaluation.",
+    "embedding": [0.2, 0.3, 0.4, 0.5, 0.6]
+  },
+  {
+    "id": "queues",
+    "source": "Data Structures - Queues",
+    "chunk_id": 0,
+    "text": "Queues are First-In-First-Out (FIFO) data structures. Elements are added at the rear and removed from the front. Operations: Enqueue O(1), Dequeue O(1), Peek O(1). Real-world uses: Print queues, customer service lines, message queues, BFS algorithm.",
+    "embedding": [0.25, 0.35, 0.45, 0.55, 0.65]
+  },
+  {
+    "id": "trees",
+    "source": "Data Structures - Trees",
+    "chunk_id": 0,
+    "text": "Trees are hierarchical data structures with a root node and child nodes. Binary Search Tree (BST): Left child < parent < right child. Search O(log n) average, O(n) worst case. Tree Traversals: Inorder (sorted for BST), Preorder, Postorder (DFS), Level Order (BFS).",
+    "embedding": [0.3, 0.4, 0.5, 0.6, 0.7]
+  },
+  {
+    "id": "hash_tables",
+    "source": "Data Structures - Hash Tables",
+    "chunk_id": 0,
+    "text": "Hash Tables implement associative arrays, mapping keys to values using a hash function. Time Complexity: Average - Insert/Delete/Search O(1), Worst case O(n). Real-world uses: Caching, indexing, counting frequencies, storing key-value pairs.",
+    "embedding": [0.35, 0.45, 0.55, 0.65, 0.75]
+  },
+  {
+    "id": "graphs",
+    "source": "Data Structures - Graphs",
+    "chunk_id": 0,
+    "text": "Graphs are collections of nodes (vertices) connected by edges. Can be directed or undirected, weighted or unweighted. Representations: Adjacency Matrix O(V²), Adjacency List O(V+E). Traversals: BFS (breadth-first), DFS (depth-first). Applications: social networks, maps, recommendations.",
+    "embedding": [0.4, 0.5, 0.6, 0.7, 0.8]
+  },
+  {
+    "id": "heaps",
+    "source": "Data Structures - Heaps",
+    "chunk_id": 0,
+    "text": "Heaps are complete binary trees where parent nodes are ordered with respect to children (min-heap or max-heap). Operations: Insert O(log n), Delete min/max O(log n), Get min/max O(1). Applications: Priority queues, heapsort algorithm, finding k largest/smallest elements.",
+    "embedding": [0.45, 0.55, 0.65, 0.75, 0.85]
+  },
+  {
+    "id": "cloud_fundamentals",
+    "source": "Cloud Computing - Fundamentals",
+    "chunk_id": 0,
+    "text": "Cloud computing delivers computing services including servers, storage, databases, networking, software over the Internet. Key Characteristics: On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service. Benefits: Cost reduction, scalability, flexibility, performance, security, disaster recovery.",
+    "embedding": [0.1, 0.3, 0.5, 0.7, 0.9]
+  },
+  {
+    "id": "service_models",
+    "source": "Cloud Computing - Service Models",
+    "chunk_id": 0,
+    "text": "IaaS (Infrastructure as a Service): Virtual machines, storage, networking. Example: AWS EC2, Azure VMs. PaaS (Platform as a Service): Runtime, Middleware, OS managed. Example: Heroku, Google App Engine. SaaS (Software as a Service): Complete application via browser. Example: Salesforce, Microsoft 365.",
+    "embedding": [0.15, 0.35, 0.55, 0.75, 0.95]
+  },
+  {
+    "id": "deployment_models",
+    "source": "Cloud Computing - Deployment Models",
+    "chunk_id": 0,
+    "text": "Public Cloud: Resources available to general public, cost-effective, highly scalable (AWS, Azure, GCP). Private Cloud: Resources dedicated to single organization, more control, higher security. Hybrid Cloud: Combination of public and private. Multi-Cloud: Using services from multiple providers.",
+    "embedding": [0.2, 0.4, 0.6, 0.8, 1.0]
+  },
+  {
+    "id": "aws_services",
+    "source": "Cloud Computing - AWS Services",
+    "chunk_id": 0,
+    "text": "AWS Services: Compute (EC2, Lambda, ECS), Storage (S3, EBS, Glacier), Database (RDS, DynamoDB, ElastiCache), Networking (VPC, Route 53, CloudFront). EC2 provides virtual machines, Lambda enables serverless computing, S3 for object storage, RDS for relational databases, DynamoDB for NoSQL.",
+    "embedding": [0.25, 0.45, 0.65, 0.85, 1.05]
+  },
+  {
+    "id": "azure_gcp",
+    "source": "Cloud Computing - Azure and GCP",
+    "chunk_id": 0,
+    "text": "Azure: Enterprise-focused cloud with Virtual Machines, App Service, Azure Functions, SQL Database, Cosmos DB. GCP: Data-driven platform strong in AI/ML with Compute Engine, Cloud Functions, Cloud Storage, BigQuery, Dataflow, and strong data analytics capabilities.",
+    "embedding": [0.3, 0.5, 0.7, 0.9, 1.1]
+  },
+  {
+    "id": "containers_kubernetes",
+    "source": "Cloud Computing - Containers and Kubernetes",
+    "chunk_id": 0,
+    "text": "Docker: Containerization technology packages applications with dependencies into containers. Kubernetes (K8s): Orchestration platform for managing containerized applications at scale. Enables automatic scaling, self-healing, rolling updates, and efficient resource utilization.",
+    "embedding": [0.35, 0.55, 0.75, 0.95, 1.15]
+  },
+  {
+    "id": "serverless",
+    "source": "Cloud Computing - Serverless Computing",
+    "chunk_id": 0,
+    "text": "Serverless computing executes code without managing servers. Pay only for execution time. Providers: AWS Lambda, Azure Functions, Google Cloud Functions. Advantages: Auto-scaling, cost-efficient, reduced operational overhead. Use cases: Event processing, API backends, scheduled tasks, ETL jobs.",
+    "embedding": [0.4, 0.6, 0.8, 1.0, 1.2]
+  },
+  {
+    "id": "scaling_loadbalancing",
+    "source": "Cloud Computing - Scaling and Load Balancing",
+    "chunk_id": 0,
+    "text": "Vertical Scaling: Increasing resources (CPU, RAM) of existing machines. Horizontal Scaling: Adding more machines to handle load. Load Balancing: Distributing traffic across multiple servers for high availability. Auto-Scaling: Automatically adjust resources based on demand using metrics like CPU usage.",
+    "embedding": [0.45, 0.65, 0.85, 1.05, 1.25]
+  },
+  {
+    "id": "cloud_security",
+    "source": "Cloud Computing - Security Best Practices",
+    "chunk_id": 0,
+    "text": "Cloud security: IAM (Identity Access Management) with least privilege, MFA, role-based access. Encryption in transit (TLS) and at rest (AES-256). Monitoring with CloudWatch, CloudTrail for audit trails. Network security with security groups, ACLs, VPNs. Regular updates and patch management.",
+    "embedding": [0.5, 0.7, 0.9, 1.1, 1.3]
+  },
+  {
+    "id": "cost_optimization",
+    "source": "Cloud Computing - Cost Optimization",
+    "chunk_id": 0,
+    "text": "Cost Optimization: Reserved Instances (70% savings, 1-3 years), Spot Instances (90% savings, spare capacity). Use cost management tools to track spending. Right-sizing for appropriate instance types. Auto-scaling down during off-peak hours. Monitor and optimize continuously.",
+    "embedding": [0.55, 0.75, 0.95, 1.15, 1.35]
+  },
+  {
+    "id": "general_welcome",
+    "source": "Welcome Content",
+    "chunk_id": 0,
+    "text": "Welcome to Hack Hub Learning Platform! We offer comprehensive courses in Data Structures (Arrays, Linked Lists, Stacks, Queues, Trees, Graphs, Hash Tables, Heaps) and Cloud Computing (AWS, Azure, GCP, Containers, Kubernetes, Serverless). Master fundamental concepts and advanced techniques through interactive learning.",
+    "embedding": [0.5, 0.5, 0.5, 0.5, 0.5]
+  }
+]

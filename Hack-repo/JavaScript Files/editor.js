@@ -372,7 +372,10 @@ function updateLanguage() {
 
 // Add score to user
 function addUserScore(challengeName, points) {
-  const currentUser = localStorage.getItem("currentUser") || "Guest";
+  const currentUser =
+    localStorage.getItem("currentUser") ||
+    localStorage.getItem("hackhub_currentUser") ||
+    "Guest";
   const leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || {};
 
   if (!leaderboard[currentUser]) {
@@ -390,4 +393,74 @@ function addUserScore(challengeName, points) {
 
   leaderboard[currentUser].totalAttempts += 1;
   localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+
+  // Also update user record metadata (points, challenges, recent activities)
+  try {
+    const usersA = JSON.parse(localStorage.getItem("users")) || {};
+    const usersB = JSON.parse(localStorage.getItem("hackhub_users")) || {};
+    let userRecord = usersA[currentUser]
+      ? usersA[currentUser]
+      : usersB[currentUser];
+    if (!userRecord) {
+      // create in hackhub_users to keep consistent
+      usersB[currentUser] = usersB[currentUser] || {};
+      userRecord = usersB[currentUser];
+    }
+
+    userRecord.points = userRecord.points || 0;
+    userRecord.challengesSolved = userRecord.challengesSolved || [];
+    userRecord.recentActivities = userRecord.recentActivities || [];
+
+    if (!userRecord.challengesSolved.includes(challengeName)) {
+      userRecord.challengesSolved.push(challengeName);
+      userRecord.points += points;
+      userRecord.recentActivities.unshift({
+        when: new Date().toISOString(),
+        text: `Solved challenge: ${challengeName} (+${points} pts)`,
+      });
+    } else {
+      userRecord.recentActivities.unshift({
+        when: new Date().toISOString(),
+        text: `Attempted challenge: ${challengeName}`,
+      });
+    }
+
+    // Trim recent activities
+    userRecord.recentActivities = userRecord.recentActivities.slice(0, 30);
+
+    // Persist back
+    if (usersA[currentUser])
+      localStorage.setItem("users", JSON.stringify(usersA));
+    else localStorage.setItem("hackhub_users", JSON.stringify(usersB));
+
+    // Award simple badges based on thresholds
+    // First Solve
+    const badges = userRecord.badges || [];
+    if (
+      userRecord.challengesSolved.length === 1 &&
+      !badges.includes("First Solve")
+    ) {
+      badges.push("First Solve");
+      userRecord.recentActivities.unshift({
+        when: new Date().toISOString(),
+        text: "Awarded badge: First Solve",
+      });
+    }
+    // Points badge
+    if (userRecord.points >= 10 && !badges.includes("10 Points")) {
+      badges.push("10 Points");
+      userRecord.recentActivities.unshift({
+        when: new Date().toISOString(),
+        text: "Awarded badge: 10 Points",
+      });
+    }
+    userRecord.badges = badges;
+
+    // Save again after badge updates
+    if (usersA[currentUser])
+      localStorage.setItem("users", JSON.stringify(usersA));
+    else localStorage.setItem("hackhub_users", JSON.stringify(usersB));
+  } catch (e) {
+    console.error("Failed updating user metadata on score add", e);
+  }
 }

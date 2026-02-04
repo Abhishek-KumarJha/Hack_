@@ -1,5 +1,4 @@
 // Authentication System
-console.log("Auth script loaded");
 
 // User database (using localStorage)
 class UserAuth {
@@ -69,9 +68,10 @@ class UserAuth {
       return { success: false, message: "Invalid password!" };
     }
 
-    // Set current user
+    // Set current user (keep both auth keys for compatibility)
     localStorage.setItem("currentUser", username);
     localStorage.setItem("currentUserEmail", user.email);
+    localStorage.setItem("hackhub_currentUser", username);
     return { success: true, message: "Login successful!" };
   }
 
@@ -96,7 +96,15 @@ const auth = new UserAuth();
 document.addEventListener("DOMContentLoaded", function () {
   const loginForm = document.getElementById("loginForm");
 
+  // If login page was loaded with a redirect (e.g., ?redirect=profile) show a friendly note
   if (loginForm) {
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect");
+    const messageEl = document.getElementById("loginMessage");
+    if (redirect === "profile" && messageEl) {
+      messageEl.innerHTML = `<span style="color: #333;">Please sign in to view your profile. You will be redirected after login.</span>`;
+    }
+
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
@@ -108,9 +116,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (result.success) {
         messageEl.innerHTML = `<span style="color: green;">${result.message}</span>`;
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get("redirect");
         setTimeout(() => {
-          window.location.href = "index.html";
-        }, 1500);
+          window.location.href =
+            redirect === "profile" ? "profile.html" : "index.html";
+        }, 1200);
       } else {
         messageEl.innerHTML = `<span style="color: red;">${result.message}</span>`;
       }
@@ -153,11 +164,11 @@ function updateAuthUI() {
     if (currentUser) {
       authButtons.innerHTML = `
         <span style="color: white; margin-right: 15px;">Welcome, <strong>${currentUser}</strong>!</span>
+        <a href="profile.html" style="color: white; margin-right: 15px; text-decoration:none; font-weight:bold;">Profile</a>
         <a href="#" class="btn-logout" onclick="logoutUser(event)">Logout</a>
       `;
     } else {
       authButtons.innerHTML = `
-        <a href="#" class="btn-login" onclick="openModal('loginModal')">Login</a>
         <a href="#" class="btn-signup" onclick="openModal('signupModal')">Sign Up</a>
       `;
     }

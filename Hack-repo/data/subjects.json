@@ -1,0 +1,30 @@
+{
+  "subjects": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "icon": "🔭",
+      "description": "Complete physics notes including mechanics, thermodynamics, waves, electricity, magnetism, and modern physics.",
+      "topics": [
+        {
+          "id": "motion",
+          "title": "Motion",
+          "summary": "Distance, displacement, speed, velocity, acceleration.",
+          "content": "<h2>Motion</h2><p>...</p>",
+          "formulas": ["v = u + at", "s = ut + 1/2 a t²"],
+          "examples": ["A ball thrown upward..."],
+          "images": []
+        },
+        {
+          "id": "thermodynamics",
+          "title": "Thermodynamics",
+          "summary": "Heat, work, laws of thermodynamics.",
+          "content": "<h2>First Law</h2><p>ΔU = Q - W</p>",
+          "formulas": ["Q = mcΔT"],
+          "examples": [],
+          "images": []
+        }
+      ]
+    }
+  ]
+}

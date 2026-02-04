@@ -1,228 +1,97 @@
-/* Mobile Styles */
+/* Mobile (<480px) */
+@media (max-width: 480px) {
+  .floating-group-header {
+    padding: 0 10px;
+  }
+
+  .hero-section,
+  .why-hack-hub-section,
+  .subjects-preview-section {
+    padding: 40px var(--space-3);
+  }
+
+  .cards-container,
+  .subject-categories,
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
-  body {
-    font-size: 14px;
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-bg-primary);
+    padding: 20px 0;
   }
 
-  header {
-    flex-wrap: wrap;
-    padding: 0.5rem 1rem;
-  }
-
-  .logo {
-    order: 1;
-    flex: 1 100%;
-  }
-
-  .logo img {
-    height: 40px;
+  .nav-links.active {
+    display: flex;
   }
 
   .hamburger {
     display: block;
-    order: 2;
   }
 
-  .theme-toggle {
-    order: 3;
-  }
-
-  .search-bar {
-    display: none !important;
-  }
-
-  .auth-buttons {
-    order: 5;
-    flex: 1 100%;
-    margin-top: 10px;
-    gap: 10px;
-  }
-
-  .auth-buttons .btn-login,
-  .auth-buttons .btn-signup {
-    margin-left: 0;
-    padding: 6px 12px;
-    font-size: 0.9rem;
-    flex: 1;
+  .hero-section {
+    flex-direction: column;
     text-align: center;
+    padding-top: 40px;
   }
 
-  #nav-menu {
-    display: none;
+  .hero-text h1 {
+    font-size: 36px;
+  }
+
+  .feature-section {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-container {
     flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--primary-color);
-    width: 100%;
-    z-index: 999;
-    max-height: 400px;
-    overflow-y: auto;
-  }
-
-  #nav-menu.active {
-    display: flex;
-  }
-
-  nav ul {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  nav ul li {
-    margin: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 10px 15px;
-  }
-
-  nav ul li a {
-    display: block;
-  }
-
-  .hero {
-    height: calc(100vh - 120px);
-    padding: 2rem 1rem;
-    margin-top: 60px;
-  }
-
-  .hero h1 {
-    font-size: 1.8rem;
-  }
-
-  .hero h3 {
-    font-size: 1.2rem;
-  }
-
-  .hero p {
-    font-size: 0.95rem;
-  }
-
-  .features {
-    grid-template-columns: 1fr;
-    padding: 1rem;
-    gap: 1rem;
-    margin-top: 0;
-  }
-
-  .challenges-list {
-    grid-template-columns: 1fr;
-    padding: 1rem;
-    gap: 1rem;
-    margin-top: 0;
-  }
-
-  .modal-content {
-    width: 90%;
-    padding: 20px;
-    max-width: none;
-  }
-
-  .modal-content h2 {
-    font-size: 1.5rem;
-    margin-bottom: 15px;
-  }
-
-  .modal-content input {
-    width: 100%;
-    margin-bottom: 10px;
-    padding: 10px;
-    font-size: 0.9rem;
-  }
-
-  .editor-modal {
-    width: 95vw;
-    height: 90vh;
-    padding: 10px;
-  }
-
-  .editor-body {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .leaderboard-table {
-    font-size: 0.85rem;
-  }
-
-  .leaderboard-table th,
-  .leaderboard-table td {
-    padding: 8px 5px;
-  }
-
-  .resources-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .doc-links {
-    grid-template-columns: 1fr;
-  }
-
-  .login-container {
-    width: 90%;
-    max-width: none;
-  }
-
-  footer {
-    font-size: 0.85rem;
-    padding: 15px 0;
+    gap: 40px;
+    align-items: center;
   }
 }
 
-/* Tablet Styles */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .features {
+/* Tablet (481px - 768px) and Small Desktop */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .feature-section {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .challenges-list {
-    grid-template-columns: repeat(2, 1fr);
+  .steps-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
   }
 
-  .resources-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .step {
+    width: 40%;
   }
 
-  .editor-body {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .leaderboard-table {
-    font-size: 0.95rem;
+  .card,
+  .subject-card {
+    width: 100%; /* Adapts to grid */
   }
 }
 
-/* Desktop Styles */
-@media (min-width: 1025px) {
-  .features {
-    grid-template-columns: repeat(3, 1fr);
+@media (max-width: 1024px) {
+  .challenges-body {
+    grid-template-columns: 1fr;
+    height: auto;
   }
 
-  .challenges-list {
-    grid-template-columns: repeat(3, 1fr);
+  .editor-panel {
+    height: 600px;
+    margin-top: 20px;
   }
 
-  .resources-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .editor-body {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .doc-links {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Large Desktop */
-@media (min-width: 1400px) {
-  .resources-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .leaderboard-table {
-    font-size: 1rem;
+  .challenges-container {
+    height: auto;
   }
 }

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hack Hub - Data Structures</title>
+    <link rel="stylesheet" href="../CSS Files/theme.css" />
+    <link rel="stylesheet" href="../CSS Files/style.css" />
+    <link rel="stylesheet" href="../CSS Files/responsive.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      .content-page {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+      .topic-section {
+        background: var(--light-bg);
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary-color);
+        box-shadow: 0 2px 8px var(--shadow);
+      }
+      .topic-section h3 {
+        color: var(--primary-color);
+        margin-top: 0;
+      }
+      .code-example {
+        background: #f1f5f9;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        margin: 10px 0;
+      }
+      .dark-mode .code-example {
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../Additional Resources/images/EduTech logo.png"
+          alt="Hack Hub Logo"
+        />
+      </div>
+      <button class="hamburger" id="hamburger">☰</button>
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tutorials.html">Tutorials</a></li>
+          <li><a href="challenges.html">Challenges</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-toggle">
+        <button id="themeToggle" class="theme-toggle-btn">🌙</button>
+      </div>
+      <div class="auth-buttons">
+        <a href="#" class="btn-login" onclick="openModal('loginModal')"
+          >Login</a
+        >
+        <a href="#" class="btn-signup" onclick="openModal('signupModal')"
+          >Sign Up</a
+        >
+      </div>
+    </header>
+
+    <div class="content-page">
+      <h1>📊 Data Structures</h1>
+      <p>
+        Master the fundamental building blocks of computer science. Learn how to
+        organize and manage data efficiently.
+      </p>
+
+      <div class="topic-section">
+        <h3>Arrays and Lists</h3>
+        <p>
+          Arrays are collections of elements stored in contiguous memory
+          locations. Lists are dynamic arrays that can grow or shrink.
+        </p>
+        <p>
+          <strong>Time Complexity:</strong> Access: O(1), Insert: O(n), Delete:
+          O(n)
+        </p>
+        <p>
+          <strong>Use Cases:</strong> Sequential data storage, fast random
+          access, caching
+        </p>
+        <div class="code-example">
+          <pre>
+// Array declaration
+int arr[] = {1, 2, 3, 4, 5};
+
+// List (dynamic)
+List&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+list.add(1);  // O(1) amortized</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Linked Lists</h3>
+        <p>
+          A linear data structure where elements (nodes) are linked together
+          using pointers/references. Each node contains data and a reference to
+          the next node.
+        </p>
+        <p>
+          <strong>Advantages:</strong> Dynamic size, efficient
+          insertion/deletion at front (O(1))
+        </p>
+        <p>
+          <strong>Disadvantages:</strong> No random access (O(n)), extra memory
+          for pointers
+        </p>
+        <div class="code-example">
+          <pre>
+class Node {
+    int data;
+    Node next;
+}
+
+// Insert at head: O(1)
+// Access element: O(n) - must traverse from head</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Stacks</h3>
+        <p>
+          Last-In-First-Out (LIFO) data structure. Elements are added and
+          removed from the same end (top).
+        </p>
+        <p>
+          <strong>Operations:</strong> Push (add): O(1), Pop (remove): O(1),
+          Peek: O(1)
+        </p>
+        <p>
+          <strong>Real-world Uses:</strong> Browser back button, undo
+          functionality, function call stack, expression evaluation
+        </p>
+        <div class="code-example">
+          <pre>
+Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
+stack.push(10);     // Add to top
+int top = stack.pop(); // Remove from top
+int peek = stack.peek(); // View top without removing</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Queues</h3>
+        <p>
+          First-In-First-Out (FIFO) data structure. Elements are added at the
+          rear and removed from the front.
+        </p>
+        <p>
+          <strong>Operations:</strong> Enqueue: O(1), Dequeue: O(1), Peek: O(1)
+        </p>
+        <p>
+          <strong>Real-world Uses:</strong> Print queues, customer service
+          lines, message queues, BFS algorithm
+        </p>
+        <div class="code-example">
+          <pre>
+Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();
+queue.add(1);       // Enqueue - add to rear
+int front = queue.poll(); // Dequeue - remove from front
+int peek = queue.peek(); // View front without removing</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Trees</h3>
+        <p>
+          Hierarchical data structure with a root node and child nodes. Trees
+          are used for many applications including file systems, DOM structures,
+          and databases.
+        </p>
+        <p>
+          <strong>Binary Search Tree (BST):</strong> Left child < parent < right
+          child. Search: O(log n) average, O(n) worst case
+        </p>
+        <p>
+          <strong>Tree Traversals:</strong> Inorder, Preorder, Postorder (DFS),
+          Level Order (BFS)
+        </p>
+        <div class="code-example">
+          <pre>
+class TreeNode {
+    int val;
+    TreeNode left, right;
+}
+
+// Inorder traversal: Left -> Root -> Right
+// For BST gives sorted order</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Hash Tables / Hash Maps</h3>
+        <p>
+          Data structure that implements an associative array - maps keys to
+          values using a hash function.
+        </p>
+        <p>
+          <strong>Time Complexity:</strong> Average - Insert/Delete/Search:
+          O(1), Worst case: O(n)
+        </p>
+        <p>
+          <strong>Real-world Uses:</strong> Caching, indexing, counting
+          frequencies, storing key-value pairs
+        </p>
+        <div class="code-example">
+          <pre>
+HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("key1", 100);     // Insert: O(1)
+int val = map.get("key1"); // Search: O(1)
+map.remove("key1");        // Delete: O(1)</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Graphs</h3>
+        <p>
+          Collection of nodes (vertices) connected by edges. Can be directed or
+          undirected, weighted or unweighted.
+        </p>
+        <p>
+          <strong>Representations:</strong> Adjacency Matrix O(V²), Adjacency
+          List O(V+E)
+        </p>
+        <p>
+          <strong>Traversals:</strong> BFS (breadth-first), DFS (depth-first).
+          Applications: social networks, maps, recommendations
+        </p>
+        <div class="code-example">
+          <pre>
+// Adjacency List representation
+List&lt;Integer&gt;[] graph = new ArrayList[V];
+graph[0].add(1); // Edge from 0 to 1
+
+// BFS: O(V + E), DFS: O(V + E)</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Heaps</h3>
+        <p>
+          Complete binary tree where parent nodes are ordered with respect to
+          children (min-heap or max-heap).
+        </p>
+        <p>
+          <strong>Operations:</strong> Insert: O(log n), Delete min/max: O(log
+          n), Get min/max: O(1)
+        </p>
+        <p>
+          <strong>Applications:</strong> Priority queues, heapsort algorithm,
+          finding k largest/smallest elements
+        </p>
+        <div class="code-example">
+          <pre>
+PriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();
+minHeap.add(5);  // O(log n)
+int min = minHeap.poll(); // O(log n)</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Common Data Structure Patterns</h3>
+        <ul>
+          <li>
+            <strong>Two Pointers:</strong> Useful for sorted arrays, linked
+            lists
+          </li>
+          <li>
+            <strong>Sliding Window:</strong> Optimal for substring/subarray
+            problems
+          </li>
+          <li>
+            <strong>Hash Map:</strong> Great for counting, caching, lookups
+          </li>
+          <li>
+            <strong>Stack:</strong> Useful for nested structures, backtracking
+          </li>
+          <li>
+            <strong>Heap:</strong> Best for k-element problems, priority-based
+            ordering
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Common Content Section -->
+    <section
+      class="common-content"
+      style="
+        background: var(--light-bg);
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      "
+    >
+      <h2>📚 Learning Resources</h2>
+      <p>
+        Welcome to Hack Hub! Our platform offers comprehensive learning
+        materials covering:
+      </p>
+      <ul style="line-height: 1.8">
+        <li>
+          <strong>Data Structures:</strong> Arrays, Linked Lists, Stacks,
+          Queues, Trees, Graphs, Hash Tables
+        </li>
+        <li>
+          <strong>Cloud Computing:</strong> AWS, Azure, GCP, Deployment, Scaling
+        </li>
+      </ul>
+      <p>
+        💡
+        <em
+          >Tip: Use the AI Learning Assistant (💬 button) to ask questions about
+          any topic!</em
+        >
+      </p>
+    </section>
+
+    <!-- Chatbox -->
+    <div id="chatbox" class="chatbox">
+      <div class="chatbox-header">
+        <h4>AI Learning Assistant</h4>
+        <button class="close-chatbox" title="Close chat">&times;</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask me anything about data structures..."
+          autocomplete="off"
+        />
+        <button id="sendButton" title="Send message (Enter)">→</button>
+      </div>
+    </div>
+
+    <!-- Chatbox Toggle Button -->
+    <button
+      id="toggleChatbox"
+      title="Open AI Learning Assistant"
+      style="
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        border: none;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.3rem;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        transition: all 0.3s ease;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 999;
+      "
+      onmouseover="
+        this.style.transform = 'scale(1.1)';
+        this.style.boxShadow = '0 6px 16px rgba(99, 102, 241, 0.6)';
+      "
+      onmouseout="
+        this.style.transform = 'scale(1)';
+        this.style.boxShadow = '0 4px 12px rgba(99, 102, 241, 0.4)';
+      "
+    >
+      💬
+    </button>
+
+    <footer
+      style="
+        margin-top: 60px;
+        text-align: center;
+        padding: 20px;
+        color: var(--text-color);
+      "
+    >
+      <p>&copy; 2026 Hack Hub | Built by Abhishek</p>
+    </footer>
+
+    <script src="../JavaScript Files/main.js"></script>
+    <script src="../JavaScript Files/chatbox.js"></script>
+    <link rel="stylesheet" href="../CSS Files/chatbox.css" />
+  </body>
+</html>

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hack Hub - Cloud Computing</title>
+    <link rel="stylesheet" href="../CSS Files/theme.css" />
+    <link rel="stylesheet" href="../CSS Files/style.css" />
+    <link rel="stylesheet" href="../CSS Files/responsive.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      .content-page {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+      .topic-section {
+        background: var(--light-bg);
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary-color);
+        box-shadow: 0 2px 8px var(--shadow);
+      }
+      .topic-section h3 {
+        color: var(--primary-color);
+        margin-top: 0;
+      }
+      .code-example {
+        background: #f1f5f9;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        margin: 10px 0;
+      }
+      .dark-mode .code-example {
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../Additional Resources/images/EduTech logo.png"
+          alt="Hack Hub Logo"
+        />
+      </div>
+      <button class="hamburger" id="hamburger">☰</button>
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tutorials.html">Tutorials</a></li>
+          <li><a href="challenges.html">Challenges</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-toggle">
+        <button id="themeToggle" class="theme-toggle-btn">🌙</button>
+      </div>
+      <div class="auth-buttons">
+        <a href="#" class="btn-login" onclick="openModal('loginModal')"
+          >Login</a
+        >
+        <a href="#" class="btn-signup" onclick="openModal('signupModal')"
+          >Sign Up</a
+        >
+      </div>
+    </header>
+
+    <div class="content-page">
+      <h1>☁️ Cloud Computing</h1>
+      <p>
+        Learn the fundamentals and advanced concepts of cloud computing,
+        deployment, and infrastructure management.
+      </p>
+
+      <div class="topic-section">
+        <h3>Cloud Computing Fundamentals</h3>
+        <p>
+          Cloud computing is the delivery of computing services including
+          servers, storage, databases, networking, software over the Internet
+          ("the cloud").
+        </p>
+        <p>
+          <strong>Key Characteristics:</strong> On-demand self-service, broad
+          network access, resource pooling, rapid elasticity, measured service
+        </p>
+        <p>
+          <strong>Benefits:</strong> Cost reduction, scalability, flexibility,
+          performance, security, disaster recovery
+        </p>
+      </div>
+
+      <div class="topic-section">
+        <h3>Cloud Service Models</h3>
+        <p>
+          <strong>Infrastructure as a Service (IaaS):</strong> Virtual machines,
+          storage, networking. Control: Application, Data, Runtime, Middleware.
+          Example: AWS EC2, Azure VMs
+        </p>
+        <p>
+          <strong>Platform as a Service (PaaS):</strong> Runtime, Middleware, OS
+          managed. Focus on applications and data. Example: Heroku, Google App
+          Engine
+        </p>
+        <p>
+          <strong>Software as a Service (SaaS):</strong> Complete application
+          delivered via browser. Example: Salesforce, Microsoft 365, Google
+          Workspace
+        </p>
+        <div class="code-example">
+          <pre>
+IaaS Stack: Your App -> Your Data -> Your Runtime
+PaaS Stack: Your App -> Your Data -> (Managed Runtime)
+SaaS Stack: (Everything Managed)</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Deployment Models</h3>
+        <p>
+          <strong>Public Cloud:</strong> Resources available to the general
+          public. Cost-effective, highly scalable. Example: AWS, Azure, Google
+          Cloud
+        </p>
+        <p>
+          <strong>Private Cloud:</strong> Resources dedicated to a single
+          organization. More control, higher security, higher cost.
+        </p>
+        <p>
+          <strong>Hybrid Cloud:</strong> Combination of public and private
+          cloud. Flexibility in data placement and workload management.
+        </p>
+        <p>
+          <strong>Multi-Cloud:</strong> Using services from multiple cloud
+          providers for redundancy and avoiding vendor lock-in.
+        </p>
+      </div>
+
+      <div class="topic-section">
+        <h3>AWS (Amazon Web Services)</h3>
+        <p>
+          <strong>Most Popular Cloud Provider</strong> with the largest market
+          share and most services.
+        </p>
+        <p><strong>Key Services:</strong></p>
+        <ul>
+          <li>
+            <strong>Compute:</strong> EC2 (virtual machines), Lambda
+            (serverless), ECS (container orchestration)
+          </li>
+          <li>
+            <strong>Storage:</strong> S3 (object storage), EBS (block storage),
+            Glacier (archival)
+          </li>
+          <li>
+            <strong>Database:</strong> RDS (relational), DynamoDB (NoSQL),
+            ElastiCache (in-memory)
+          </li>
+          <li>
+            <strong>Networking:</strong> VPC (virtual network), Route 53 (DNS),
+            CloudFront (CDN)
+          </li>
+        </ul>
+        <div class="code-example">
+          <pre>
+// Deploy application on EC2
+aws ec2 run-instances --image-id ami-12345 --count 1
+
+// Create S3 bucket for storage
+aws s3 mb s3://my-bucket
+
+// Create RDS database instance
+aws rds create-db-instance --db-instance-identifier mydb</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Azure (Microsoft Cloud)</h3>
+        <p>
+          <strong>Enterprise-Focused Cloud Platform</strong> with strong
+          integration with Microsoft products.
+        </p>
+        <p><strong>Key Services:</strong></p>
+        <ul>
+          <li>
+            <strong>Compute:</strong> Virtual Machines, App Service, Azure
+            Functions (serverless)
+          </li>
+          <li>
+            <strong>Storage:</strong> Blob Storage, File Shares, Disk Storage
+          </li>
+          <li>
+            <strong>Database:</strong> SQL Database, Cosmos DB (globally
+            distributed), PostgreSQL
+          </li>
+          <li>
+            <strong>AI/ML:</strong> Azure Machine Learning, Cognitive Services
+          </li>
+        </ul>
+      </div>
+
+      <div class="topic-section">
+        <h3>Google Cloud Platform (GCP)</h3>
+        <p>
+          <strong>Data-Driven Cloud Provider</strong> strong in AI, machine
+          learning, and data analytics.
+        </p>
+        <p><strong>Key Services:</strong></p>
+        <ul>
+          <li>
+            <strong>Compute:</strong> Compute Engine (VMs), App Engine, Cloud
+            Functions
+          </li>
+          <li>
+            <strong>Storage:</strong> Cloud Storage (object), Persistent Disks
+          </li>
+          <li>
+            <strong>Database:</strong> Cloud SQL, Firestore (NoSQL), BigQuery
+            (data warehouse)
+          </li>
+          <li>
+            <strong>Big Data:</strong> Dataflow, Pub/Sub, Dataproc (Hadoop)
+          </li>
+        </ul>
+      </div>
+
+      <div class="topic-section">
+        <h3>Containerization and Kubernetes</h3>
+        <p>
+          <strong>Docker:</strong> Containerization technology that packages
+          applications with dependencies into containers.
+        </p>
+        <p>
+          <strong>Kubernetes (K8s):</strong> Orchestration platform for managing
+          containerized applications at scale.
+        </p>
+        <div class="code-example">
+          <pre>
+// Dockerfile
+FROM node:16
+WORKDIR /app
+COPY . .
+RUN npm install
+EXPOSE 3000
+CMD ["npm", "start"]
+
+// Kubernetes Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-app</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Serverless Computing</h3>
+        <p>
+          Execute code without managing servers. Pay only for execution time.
+        </p>
+        <p>
+          <strong>Providers:</strong> AWS Lambda, Azure Functions, Google Cloud
+          Functions
+        </p>
+        <p>
+          <strong>Advantages:</strong> Auto-scaling, cost-efficient, reduced
+          operational overhead
+        </p>
+        <p>
+          <strong>Use Cases:</strong> Event processing, API backends, scheduled
+          tasks, ETL jobs
+        </p>
+        <div class="code-example">
+          <pre>
+// AWS Lambda function
+exports.handler = async (event) => {
+    return {
+        statusCode: 200,
+        body: JSON.stringify('Hello from Lambda!')
+    };
+};
+
+// Triggered by: API Gateway, S3, DynamoDB, SNS</pre
+          >
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <h3>Scaling and Load Balancing</h3>
+        <p>
+          <strong>Vertical Scaling:</strong> Increasing resources (CPU, RAM) of
+          existing machines. Limited by hardware.
+        </p>
+        <p>
+          <strong>Horizontal Scaling:</strong> Adding more machines to handle
+          load. Better for cloud applications.
+        </p>
+        <p>
+          <strong>Load Balancing:</strong> Distributing traffic across multiple
+          servers. Ensures high availability and fault tolerance.
+        </p>
+        <p>
+          <strong>Auto-Scaling:</strong> Automatically adjust resources based on
+          demand using metrics like CPU usage, request count.
+        </p>
+      </div>
+
+      <div class="topic-section">
+        <h3>Cloud Security Best Practices</h3>
+        <ul>
+          <li>
+            <strong>Identity & Access Management (IAM):</strong> Use least
+            privilege principle, MFA, role-based access
+          </li>
+          <li>
+            <strong>Encryption:</strong> Encrypt data in transit (TLS) and at
+            rest (AES-256)
+          </li>
+          <li>
+            <strong>Monitoring & Logging:</strong> CloudWatch, CloudTrail for
+            audit trails and alerting
+          </li>
+          <li>
+            <strong>Network Security:</strong> Security groups, network ACLs,
+            VPNs for secure communication
+          </li>
+          <li>
+            <strong>Regular Updates:</strong> Patch management, security
+            scanning, vulnerability assessments
+          </li>
+        </ul>
+      </div>
+
+      <div class="topic-section">
+        <h3>Cost Optimization</h3>
+        <ul>
+          <li>
+            <strong>Reserved Instances:</strong> Commit to 1-3 years for
+            discount (up to 70% savings)
+          </li>
+          <li>
+            <strong>Spot Instances:</strong> Use spare capacity at discounted
+            prices (up to 90% savings)
+          </li>
+          <li>
+            <strong>Monitoring:</strong> Use cost management tools to track and
+            optimize spending
+          </li>
+          <li>
+            <strong>Right-Sizing:</strong> Choose appropriate instance types and
+            sizes for workloads
+          </li>
+          <li>
+            <strong>Auto-Scaling:</strong> Scale down during off-peak hours
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Common Content Section -->
+    <section
+      class="common-content"
+      style="
+        background: var(--light-bg);
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      "
+    >
+      <h2>📚 Learning Resources</h2>
+      <p>
+        Welcome to Hack Hub! Our platform offers comprehensive learning
+        materials covering:
+      </p>
+      <ul style="line-height: 1.8">
+        <li>
+          <strong>Data Structures:</strong> Arrays, Linked Lists, Stacks,
+          Queues, Trees, Graphs, Hash Tables
+        </li>
+        <li>
+          <strong>Cloud Computing:</strong> AWS, Azure, GCP, Containers,
+          Kubernetes, Serverless
+        </li>
+      </ul>
+      <p>
+        💡
+        <em
+          >Tip: Use the AI Learning Assistant (💬 button) to ask questions about
+          any topic!</em
+        >
+      </p>
+    </section>
+
+    <!-- Chatbox -->
+    <div id="chatbox" class="chatbox">
+      <div class="chatbox-header">
+        <h4>AI Learning Assistant</h4>
+        <button class="close-chatbox" title="Close chat">&times;</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask me anything about cloud computing..."
+          autocomplete="off"
+        />
+        <button id="sendButton" title="Send message (Enter)">→</button>
+      </div>
+    </div>
+
+    <!-- Chatbox Toggle Button -->
+    <button
+      id="toggleChatbox"
+      title="Open AI Learning Assistant"
+      style="
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        border: none;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.3rem;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        transition: all 0.3s ease;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 999;
+      "
+      onmouseover="
+        this.style.transform = 'scale(1.1)';
+        this.style.boxShadow = '0 6px 16px rgba(99, 102, 241, 0.6)';
+      "
+      onmouseout="
+        this.style.transform = 'scale(1)';
+        this.style.boxShadow = '0 4px 12px rgba(99, 102, 241, 0.4)';
+      "
+    >
+      💬
+    </button>
+
+    <footer
+      style="
+        margin-top: 60px;
+        text-align: center;
+        padding: 20px;
+        color: var(--text-color);
+      "
+    >
+      <p>&copy; 2026 Hack Hub | Built by Abhishek</p>
+    </footer>
+
+    <script src="../JavaScript Files/main.js"></script>
+    <script src="../JavaScript Files/chatbox.js"></script>
+    <link rel="stylesheet" href="../CSS Files/chatbox.css" />
+  </body>
+</html>

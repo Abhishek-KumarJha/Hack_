@@ -396,6 +396,34 @@ Hack-repo/
 4. **Ask AI**: Use chatbot for help
 5. **Check Resources**: Explore LeetCode/CodeChef
 
+## AI Assistant — Server & Dataset Setup
+
+To connect the chatbox to a real LLM (OpenAI) and make it learning-based with your own dataset (science & commerce university-level materials), follow these steps:
+
+1. Copy the server .env example and add your key:
+   - `cp server/.env.example server/.env` and set `OPENAI_API_KEY`
+2. Install server deps and run the server:
+   - `cd server && npm install && npm start`
+   - Server runs on port `5173` by default and exposes `/api/chat` and `/api/ingest`.
+3. Prepare dataset:
+   - Create a `data/` folder at repo root.
+   - Add `.txt` or `.md` files containing your university-level science & commerce materials (organize by subject/semester).
+4. Ingest dataset (embeddings)
+   - Option A: Run ingestion script locally: `node server/ingest.js` (ensures `.env` is present)
+   - Option B: Call HTTP: `POST http://localhost:5173/api/ingest { "folder": "data" }`
+   - The script creates `server/embeddings.json` which the server uses for retrieval.
+5. Start the site (open `HTML Files/index.html`) while the server is running.
+6. Interact via chatbox: the client will call `/api/chat` with your question; server runs retrieval (RAG) and queries OpenAI to produce an answer enriched with context from your dataset.
+
+Notes & Tips:
+
+- Security: Do NOT expose your OpenAI key in client-side code. Keep it on the server (.env) only.
+- Fallback: If the server is offline, chatbox uses the local knowledge base fallback (no network required).
+- Free alternatives: You can use Hugging Face Inference API (requires token) or self-host open-source LLMs for fully free hosting (resource intensive).
+- Chunking: The ingestion script now performs automatic chunking (default ~1200 chars with ~200 overlap) and stores metadata per chunk (`source`, `subject`, `chunk_id`) to improve retrieval relevance.
+- Mock embeddings fallback: If `OPENAI_API_KEY` is not set the ingestion script will generate deterministic mock embeddings so you can test locally; for production-quality embeddings set `OPENAI_API_KEY` and re-run `node server/ingest.js`.
+- Sample data: If `data/` is missing, `node server/ingest.js` will create small sample `science_university.md` and `commerce_university.md` files so you can test the full flow immediately.
+
 ## Support Resources
 
 - **README.md**: Full documentation

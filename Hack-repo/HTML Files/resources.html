@@ -168,6 +168,87 @@
           </div>
         </div>
       </div>
+
+      <div
+        class="our-learning-section"
+        style="
+          margin-top: 40px;
+          padding: 30px;
+          background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+          border-radius: 10px;
+          color: white;
+        "
+      >
+        <h2 style="color: white; margin-top: 0">📚 Our Learning Paths</h2>
+        <p style="color: rgba(255, 255, 255, 0.9)">
+          Dive into comprehensive, structured learning content created
+          specifically for Hack Hub learners.
+        </p>
+        <div
+          class="our-resources"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+          "
+        >
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.1);
+              padding: 20px;
+              border-radius: 8px;
+              border: 2px solid rgba(255, 255, 255, 0.3);
+            "
+          >
+            <h4 style="color: white; margin-top: 0">📊 Data Structures</h4>
+            <p style="color: rgba(255, 255, 255, 0.9)">
+              Master arrays, linked lists, stacks, queues, trees, graphs, and
+              heaps. Learn time/space complexity analysis.
+            </p>
+            <a
+              href="data-structures.html"
+              style="
+                display: inline-block;
+                background: white;
+                color: #6366f1;
+                padding: 10px 20px;
+                border-radius: 5px;
+                text-decoration: none;
+                font-weight: bold;
+              "
+              >Learn Now →</a
+            >
+          </div>
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.1);
+              padding: 20px;
+              border-radius: 8px;
+              border: 2px solid rgba(255, 255, 255, 0.3);
+            "
+          >
+            <h4 style="color: white; margin-top: 0">☁️ Cloud Computing</h4>
+            <p style="color: rgba(255, 255, 255, 0.9)">
+              Explore AWS, Azure, GCP, containerization, Kubernetes, and
+              serverless computing. Deploy at scale.
+            </p>
+            <a
+              href="cloud-computing.html"
+              style="
+                display: inline-block;
+                background: white;
+                color: #6366f1;
+                padding: 10px 20px;
+                border-radius: 5px;
+                text-decoration: none;
+                font-weight: bold;
+              "
+              >Learn Now →</a
+            >
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer>
@@ -223,6 +304,94 @@
       </div>
     </div>
 
+    <!-- Common Content Section -->
+    <section
+      class="common-content"
+      style="
+        background: var(--light-bg);
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      "
+    >
+      <h2>📚 Learning Resources</h2>
+      <p>
+        Welcome to Hack Hub! Our platform offers comprehensive learning
+        materials covering:
+      </p>
+      <ul style="line-height: 1.8">
+        <li>
+          <strong>Commerce:</strong> Economics (Microeconomics) & Accounting
+          (Financial Accounting)
+        </li>
+        <li>
+          <strong>Science:</strong> Physics (Mechanics) & Chemistry (Organic)
+        </li>
+      </ul>
+      <p>
+        💡
+        <em
+          >Tip: Use the AI Learning Assistant (💬 button) to ask questions about
+          any topic!</em
+        >
+      </p>
+    </section>
+
+    <!-- Chatbox -->
+    <div id="chatbox" class="chatbox">
+      <div class="chatbox-header">
+        <h4>AI Learning Assistant</h4>
+        <button class="close-chatbox" title="Close chat">&times;</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask me anything about coding..."
+          autocomplete="off"
+        />
+        <button id="sendButton" title="Send message (Enter)">→</button>
+      </div>
+    </div>
+
+    <!-- Chatbox Toggle Button -->
+    <button
+      id="toggleChatbox"
+      title="Open AI Learning Assistant"
+      style="
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.3rem;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 999;
+      "
+      onmouseover="
+        this.style.transform = 'scale(1.1)';
+        this.style.boxShadow = '0 6px 16px rgba(102, 126, 234, 0.6)';
+      "
+      onmouseout="
+        this.style.transform = 'scale(1)';
+        this.style.boxShadow = '0 4px 12px rgba(102, 126, 234, 0.4)';
+      "
+    >
+      💬
+    </button>
+
     <script src="../JavaScript Files/main.js"></script>
+    <script src="../JavaScript Files/chatbox.js"></script>
+    <link rel="stylesheet" href="../CSS Files/chatbox.css" />
   </body>
 </html>

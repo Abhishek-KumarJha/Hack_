@@ -1,5 +1,4 @@
 // Challenges JavaScript file - Complete Challenge Management System
-console.log("Challenges script loaded");
 
 // Challenge data with detailed information
 const challenges = [
@@ -108,55 +107,37 @@ let currentFilter = {
   search: "",
 };
 
-// Function to render challenges
+// Function to render challenges (filter existing HTML challenges)
 function renderChallenges() {
   const container = document.getElementById("challenge-list");
 
   if (!container) return;
 
-  container.innerHTML = "";
+  const challengeElements = container.querySelectorAll(".challenge");
 
-  challenges.forEach((challenge, index) => {
-    // Apply filters
+  challengeElements.forEach((element, index) => {
+    const difficulty = element.getAttribute("data-difficulty");
+    const title = element.querySelector("h3").textContent;
+
+    let show = true;
+
+    // Apply difficulty filter
     if (
       currentFilter.difficulty !== "all" &&
-      challenge.difficulty !== currentFilter.difficulty
+      difficulty !== currentFilter.difficulty
     ) {
-      return;
+      show = false;
     }
 
+    // Apply search filter
     if (
       currentFilter.search &&
-      !challenge.title
-        .toLowerCase()
-        .includes(currentFilter.search.toLowerCase())
+      !title.toLowerCase().includes(currentFilter.search.toLowerCase())
     ) {
-      return;
+      show = false;
     }
 
-    const challengeElement = document.createElement("div");
-    challengeElement.className = `challenge challenge-${challenge.difficulty}`;
-    challengeElement.innerHTML = `
-      <div class="challenge-header">
-        <h3>${challenge.title}</h3>
-        <span class="difficulty ${challenge.difficulty}">${challenge.difficulty.toUpperCase()}</span>
-      </div>
-      <p>${challenge.description}</p>
-      <div class="challenge-meta">
-        <span class="tags">${challenge.tags.join(", ")}</span>
-        <span class="complexity">Time: ${challenge.timeComplexity}</span>
-      </div>
-      <div class="sample-io">
-        <p><strong>Sample Input:</strong> ${challenge.sampleInput}</p>
-        <p><strong>Sample Output:</strong> ${challenge.sampleOutput}</p>
-      </div>
-      <div class="challenge-actions">
-        <button onclick="openChallenge(${index})" class="btn">Solve Challenge</button>
-        <button onclick="viewDiscussion(${index})" class="btn-secondary">Discussion</button>
-      </div>
-    `;
-
-    container.appendChild(challengeElement);
+    element.style.display = show ? "block" : "none";
   });
 }
 

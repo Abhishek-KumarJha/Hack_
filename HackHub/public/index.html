@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hack Hub – Browser Based Coding Challenge Platform</title>
+    <meta
+      name="description"
+      content="Solve coding challenges instantly in your browser. Practice DSA, run code, track leaderboard."
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/chatbox.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-theme="light">
+    <header class="floating-group-header">
+      <div class="header-content">
+        <h1 class="logo">Hack Hub</h1>
+        <nav class="nav-links">
+          <a href="/index.html">Home</a>
+          <a href="/challenges.html">Challenges</a>
+          <a href="/learn.html">Learn</a>
+          <a href="/tutorials.html">Tutorials</a>
+          <a href="/resources.html">Resources</a>
+          <a href="/leaderboard.html">Leaderboard</a>
+          <a href="/profile.html">Profile</a>
+        </nav>
+        <div class="auth-buttons">
+          <button class="login-btn">Login</button>
+        </div>
+        <div class="theme-toggle">
+          <img
+            src="/assets/icons/moon.svg"
+            alt="Theme Toggle Icon"
+            id="theme-icon"
+          />
+        </div>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-text">
+          <h1>Learn Smarter. Code Better. All in Your Browser.</h1>
+          <p class="subtitle">
+            DSA practice + Academic subjects + AI assistant
+          </p>
+          <div class="hero-buttons">
+            <button class="cta-btn" id="start-learning-btn">
+              Start Learning
+            </button>
+            <button class="secondary-btn" id="explore-subjects-btn">
+              Explore Subjects
+            </button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img
+            src="/assets/images/image.png"
+            alt="3D laptop mockup"
+          />
+        </div>
+      </section>
+
+      <section class="why-hack-hub-section">
+        <h2>Why Hack Hub?</h2>
+        <div class="cards-container">
+          <div class="card">
+            <h3>Coding Challenges</h3>
+            <p>Solve test cases. Run code instantly.</p>
+          </div>
+          <div class="card">
+            <h3>Academic Subjects</h3>
+            <p>Read curated Science, Math, CS notes.</p>
+          </div>
+          <div class="card">
+            <h3>AI Learning Assistant</h3>
+            <p>Ask questions anytime.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="subjects-preview-section">
+        <h2>Subjects Preview</h2>
+        <div class="subjects-grid">
+          <div class="subject-card">Science</div>
+          <div class="subject-card">Math</div>
+          <div class="subject-card">Computer Science</div>
+          <div class="subject-card">English</div>
+          <div class="subject-card">Aptitude</div>
+          <div class="subject-card">General Knowledge</div>
+        </div>
+      </section>
+
+      <section class="testimonials-section">
+        <h2>Testimonials</h2>
+        <!-- Placeholder for testimonials -->
+      </section>
+
+      <section class="faq-section">
+        <h2>FAQ</h2>
+        <!-- Placeholder for FAQ -->
+      </section>
+
+      <section class="cta-section">
+        <h2>Ready to Get Started?</h2>
+        <button class="big-cta-btn">Create an Account</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <p>&copy; Hack Hub 2026 – Powered by Bubble</p>
+    </footer>
+
+    <!-- Chatbox -->
+    <div id="chatbox" class="chatbox">
+      <div class="chatbox-header">
+        <h4>AI Learning Assistant</h4>
+        <button class="close-chatbox" title="Close chat">&times;</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask me anything..."
+          autocomplete="off"
+        />
+        <button id="sendButton" title="Send message (Enter)">→</button>
+      </div>
+    </div>
+
+    <!-- Chatbox Toggle Button -->
+    <button
+      id="toggleChatbox"
+      title="Open AI Learning Assistant"
+      class="chat-toggle-btn"
+    >
+      💬
+    </button>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/chatbox.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

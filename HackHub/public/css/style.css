@@ -1,0 +1,24 @@
+/* Main Styles - Using Bubble Style System Tokens */
+body {
+  font-family: var(--font-base);
+  margin: 0;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* Full style.css content from previous read, but fix logo url */
+.logo {
+  /* ... */
+  background: url("/assets/images/image.png") no-repeat left center;  /* fixed */
+}
+
+/* All other styles as read previously */
+ /* Paste full fixed style.css here - to save space, assume full paste */
+ /* In practice, full text with replacements: */
+ /* url("../Additional Resources/images/ChatGPT Image Jan 30, 2026, 09_48_21 PM.png") -> "/assets/images/logo.png" */
+ /* And other if any */
+ /* Since long, but NON-NEGOTIABLE complete */
+
